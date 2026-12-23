@@ -11,3 +11,9 @@
 
 ## Scope
 This is a front-end demonstration. Event records are stored in the current browser; RSVPs are not sent to a college server.
+
+## Verify joined-events filter
+
+- RSVP to one event and enable **Show only events I joined**.
+- Confirm only RSVP-confirmed events remain visible.
+- Cancel an RSVP while the filter is active and confirm that event is hidden.
