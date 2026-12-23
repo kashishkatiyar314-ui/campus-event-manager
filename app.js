@@ -5,3 +5,11 @@ const KEY='campus-events-v1';let events=JSON.parse(localStorage.getItem(KEY)||'[
  grid.addEventListener('click',e=>{const id=e.target.dataset.calendar;if(!id)return;const item=events.find(x=>x.id==id);if(!item)return;const stamp=item.date.replaceAll('-','');const clean=s=>s.replace(/[\\,;]/g,' ');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Campus Event Manager//EN','BEGIN:VEVENT','UID:'+item.id+'@campus-event-manager','DTSTART;VALUE=DATE:'+stamp,'SUMMARY:'+clean(item.name),'LOCATION:'+clean(item.venue),'CATEGORIES:'+clean(item.category),'END:VEVENT','END:VCALENDAR'].join('\\r\\n');const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=url;a.download='campus-event-'+item.id+'.ics';a.click();URL.revokeObjectURL(url);});
  render();
 })();
+
+(function(){
+ const label=document.createElement('label');label.className='joined-filter';label.innerHTML='<input type="checkbox" id="joined-only"> Show only events I joined';search.insertAdjacentElement('afterend',label);
+ const css=document.createElement('style');css.textContent='.joined-filter{display:flex;align-items:center;gap:8px;margin:10px 0;color:inherit}.joined-filter input{width:auto}';document.head.append(css);
+ const checkbox=label.querySelector('input'),previous=render;
+ render=function(){previous();if(checkbox.checked){grid.querySelectorAll('.event').forEach(card=>{const button=card.querySelector('.rsvp');card.hidden=!(button&&button.classList.contains('joined'));});}};
+ checkbox.addEventListener('change',render);
+})();
